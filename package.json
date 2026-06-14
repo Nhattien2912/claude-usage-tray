@@ -1,0 +1,45 @@
+{
+  "name": "claude-usage-tray",
+  "version": "1.0.0",
+  "description": "App khay hệ thống Windows hiển thị token & chi phí Claude Code thật (đọc log local).",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "usage": "node usage.js",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.claude.usagetray",
+    "productName": "Claude Usage Tray",
+    "files": [
+      "main.js",
+      "preload.js",
+      "usage.js",
+      "pricing.js",
+      "budget.js",
+      "realUsage.js",
+      "creds.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
